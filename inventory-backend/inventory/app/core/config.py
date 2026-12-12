@@ -1,18 +1,14 @@
-from pydantic_settings import BaseSettings
-from dotenv import load_dotenv
-import os
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from pathlib import Path
 
 class Settings(BaseSettings):
     DATABASE_URL: str
-    SECRET_KEY: str = "SUPER_SECRET_KEY"
+    SECRET_KEY: str
     ALGORITHM: str = "HS256"
 
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
+    model_config = SettingsConfigDict(
+        env_file=Path(__file__).resolve().parents[3] / ".env",
+        extra="ignore"
+    )
 
-load_dotenv()
-
-db = os.getenv("DATABASE_URL")
-
-settings = Settings(db)
+settings = Settings()

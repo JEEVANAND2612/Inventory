@@ -1,9 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends, status, Response, Request
 from sqlalchemy.orm import Session
-from jose import jwt, JWTError
 from uuid import uuid4
-
-
 from api.deps import get_db , get_current_user
 from models.user import User
 from api.v1.auth.auth_schemas import SignupRequest, LoginRequest
@@ -12,7 +9,6 @@ from api.v1.auth.auth_service import (
     verify_password,
     create_access_token,
 )
-from core.config import settings
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 COOKIE_NAME = "access_token"
@@ -31,7 +27,7 @@ def signup(data: SignupRequest, db: Session = Depends(get_db)):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="User already exists",
         )
-    print("kjdfdjfbndkfjdbnfkb")
+   # print("kjdfdjfbndkfjdbnfkb")
     # Generate a unique employee_id
     employee_id = str(uuid4())
 
@@ -45,7 +41,7 @@ def signup(data: SignupRequest, db: Session = Depends(get_db)):
     db.add(user)
     db.commit()
     db.refresh(user)
-    print("mai gvhdfjdbfjdvjbfjdjf")
+  #  print("mai gvhdfjdbfjdvjbfjdjf")
     return {"message": "User created successfully", "employee_id": employee_id}
 
 

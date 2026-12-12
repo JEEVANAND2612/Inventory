@@ -1,0 +1,15 @@
+
+rules:
+  - id: frontend.unsafe-innerhtml
+    languages:
+      - typescript
+    severity: ERROR
+    message: >-
+      Potential XSS: Direct assignment to innerHTML.
+      Review whether the assigned content is untrusted.
+    metadata:
+      category: security
+      cwe: "CWE-79"
+      confidence: MEDIUM
+    pattern: |
+      $ELEMENT.innerHTML = $INPUT
